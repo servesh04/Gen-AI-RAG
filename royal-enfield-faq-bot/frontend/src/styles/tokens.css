@@ -1,0 +1,66 @@
+/*
+ * Design tokens — Royal Enfield brand palette adapted for a LIGHT surface.
+ * This is the app's ONE default theme (no dark mode toggle, no
+ * prefers-color-scheme override) so there is never a flash of the wrong
+ * theme on load.
+ *
+ * Chart data-marks (categorical/metric colors) use a separately validated
+ * set — see src/lib/palette.js — chosen with the `dataviz` skill's
+ * six-check validator rather than hand-picked to "look on brand".
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-bg: #f5efe0;
+  --color-bg-alt: #efe6cf;
+  --color-surface: #fffdf8;
+  --color-surface-raised: #ffffff;
+  --color-chart-surface: #fdfaf2;
+  --color-border: #e4d9ba;
+  --color-border-strong: #d3c399;
+
+  /* Brand accents: deep maroon (primary), brass/gold (secondary) */
+  --color-maroon-900: #430e15;
+  --color-maroon-700: #5c1620;
+  --color-maroon: #7d1f2e;
+  --color-maroon-strong: #931f30;
+  --color-maroon-50: #f8e9ea;
+
+  --color-gold: #c9a24b;
+  --color-gold-dark: #a37f2f;
+  --color-gold-soft: #eee0b8;
+
+  /* Ink */
+  --color-text: #211b14;
+  --color-text-secondary: #5c5341;
+  --color-text-muted: #8a8071;
+  --color-text-on-maroon: #fbf3e6;
+  --color-text-on-gold: #2a1c05;
+
+  /* Status */
+  --color-success-text: #006300;
+  --color-success-bg: #e4f3df;
+  --color-danger-text: #9b1c1c;
+  --color-danger-bg: #fbe7e3;
+  --color-warning-text: #7a5300;
+  --color-warning-bg: #fbecc8;
+
+  /* Chart chrome */
+  --color-grid: #e6dcc0;
+  --color-axis: #cbbd97;
+
+  /* Shape & elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(67, 14, 21, 0.06), 0 1px 1px rgba(67, 14, 21, 0.04);
+  --shadow-md: 0 8px 24px rgba(67, 14, 21, 0.10), 0 2px 6px rgba(67, 14, 21, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(201, 162, 75, 0.55);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --header-height: 64px;
+}

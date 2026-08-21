@@ -1,0 +1,35 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.13.4
+
+langchain==1.3.16
+langchain-core==1.6.0
+langchain-community==0.4.2
+langchain-groq==1.1.3
+langchain-chroma==1.1.0
+langchain-huggingface==1.2.2
+langchain-text-splitters==1.1.2
+
+# v4: the RAG pipeline expressed as a real LangGraph StateGraph
+# (backend/agent_graph.py), for GET /api/graph/structure and
+# POST /api/graph/run.
+langgraph==1.2.11
+
+# v3: multi-document-type ingestion.
+# - CSVLoader / TextLoader ship inside langchain-community (already above).
+# - PyPDFLoader (langchain-community) needs the `pypdf` package to extract
+#   text from classic_350_service_schedule.pdf.
+pypdf==6.16.1
+
+chromadb==1.5.9
+sentence-transformers==6.0.0
+
+# Keyword/lexical leg of hybrid search (BM25), used via
+# langchain_community.retrievers.BM25Retriever. numpy (used for the
+# /api/vectors PCA projection) is already a transitive dependency of
+# torch/sentence-transformers above, so it is intentionally not repeated
+# here as a direct pin.
+rank_bm25==0.2.2
+
+python-dotenv==1.2.3
+

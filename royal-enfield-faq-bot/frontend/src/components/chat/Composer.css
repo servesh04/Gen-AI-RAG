@@ -1,0 +1,59 @@
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--color-surface-raised);
+  border-top: 1px solid var(--color-border);
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-family: inherit;
+  line-height: 1.45;
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+  max-height: 140px;
+  transition: border-color 150ms ease;
+}
+
+.composer textarea:focus-visible {
+  border-color: var(--color-gold-dark);
+}
+
+.composer textarea:disabled {
+  opacity: 0.6;
+}
+
+.composer__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: var(--color-maroon);
+  color: var(--color-text-on-maroon);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 150ms ease, transform 100ms ease;
+}
+
+.composer__send:hover:not(:disabled) {
+  background: var(--color-maroon-700);
+}
+
+.composer__send:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.composer__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

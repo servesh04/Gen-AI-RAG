@@ -1,0 +1,49 @@
+.points-table__wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.points-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.points-table th,
+.points-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.points-table th:first-child,
+.points-table td:first-child {
+  white-space: normal;
+  min-width: 260px;
+}
+
+.points-table th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
+  position: sticky;
+  top: 0;
+}
+
+.points-table__num {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.points-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.points-table tbody tr:hover td {
+  background: var(--color-maroon-50);
+}

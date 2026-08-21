@@ -1,0 +1,118 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  background: var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.app-header__title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-maroon-900);
+  letter-spacing: -0.01em;
+}
+
+.app-header__tagline {
+  font-size: 11.5px;
+  color: var(--color-gold-dark);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app-header__nav {
+  display: flex;
+  gap: 4px;
+  background: var(--color-bg-alt);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  margin-left: auto;
+}
+
+.app-header__nav-item {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.app-header__nav-item:hover {
+  color: var(--color-maroon-900);
+}
+
+.app-header__nav-item.is-active {
+  background: var(--color-maroon);
+  color: var(--color-text-on-maroon);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-header__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.app-header__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.app-header__status.is-online {
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+}
+.app-header__status.is-online .app-header__status-dot {
+  background: var(--color-success-text);
+}
+
+.app-header__status.is-offline {
+  color: var(--color-danger-text);
+  background: var(--color-danger-bg);
+}
+.app-header__status.is-offline .app-header__status-dot {
+  background: var(--color-danger-text);
+}
+
+.app-header__status.is-checking .app-header__status-dot {
+  animation: loading-bounce 1000ms ease-in-out infinite;
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    justify-content: center;
+  }
+  .app-header__nav {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}

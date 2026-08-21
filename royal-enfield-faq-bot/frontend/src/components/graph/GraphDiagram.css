@@ -1,0 +1,201 @@
+/*
+ * Diagram chrome only — deliberately reuses the app's maroon/gold/neutral
+ * theme tokens (src/styles/tokens.css), NOT the categorical data palette
+ * (src/lib/palette.js is reserved for category identity elsewhere, per
+ * its own comments). Node `kind` is UI structure, not data identity.
+ */
+
+.graph-diagram {
+  position: relative;
+  width: 100%;
+  background: var(--color-chart-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.graph-diagram__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Edges */
+
+.graph-diagram__edge {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  transition: stroke 200ms ease, stroke-width 200ms ease;
+}
+
+.graph-diagram__edge.is-flowing {
+  stroke: var(--color-maroon);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  animation: graph-edge-flow 650ms linear infinite;
+}
+
+@keyframes graph-edge-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.graph-diagram__arrow-fill--idle {
+  fill: var(--color-border-strong);
+}
+
+.graph-diagram__arrow-fill--flow {
+  fill: var(--color-maroon);
+}
+
+/* Nodes */
+
+.graph-diagram__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.graph-diagram__box {
+  stroke-width: 1.5;
+  transition: stroke-width 180ms ease, filter 180ms ease;
+}
+
+.graph-diagram__label {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+.graph-diagram__status {
+  text-anchor: middle;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+/* Kind coloring — idle fills */
+
+.graph-diagram__node--control .graph-diagram__box {
+  fill: var(--color-bg-alt);
+  stroke: var(--color-border-strong);
+}
+.graph-diagram__node--control .graph-diagram__label {
+  fill: var(--color-text-secondary);
+}
+
+.graph-diagram__node--retrieval .graph-diagram__box {
+  fill: var(--color-gold-soft);
+  stroke: var(--color-gold-dark);
+}
+.graph-diagram__node--retrieval .graph-diagram__label {
+  fill: var(--color-text-on-gold);
+}
+
+.graph-diagram__node--fusion .graph-diagram__box {
+  fill: var(--color-maroon-50);
+  stroke: var(--color-maroon);
+}
+.graph-diagram__node--fusion .graph-diagram__label {
+  fill: var(--color-maroon-900);
+}
+
+.graph-diagram__node--generation .graph-diagram__box {
+  fill: var(--color-maroon-900);
+  stroke: var(--color-maroon-900);
+}
+.graph-diagram__node--generation .graph-diagram__label {
+  fill: var(--color-text-on-maroon);
+}
+
+/* Status overlays */
+
+.graph-diagram__node.is-active .graph-diagram__box {
+  stroke-width: 3;
+  animation: graph-node-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes graph-node-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(125, 31, 46, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 9px rgba(125, 31, 46, 0.55));
+  }
+}
+
+.graph-diagram__node.is-active .graph-diagram__status {
+  fill: var(--color-maroon);
+}
+.graph-diagram__node--generation.is-active .graph-diagram__status,
+.graph-diagram__node--generation.is-done .graph-diagram__status {
+  fill: var(--color-gold-soft);
+}
+
+.graph-diagram__node.is-done .graph-diagram__box {
+  stroke-width: 2;
+}
+
+.graph-diagram__node.is-done .graph-diagram__status--done {
+  fill: var(--color-success-text);
+}
+
+.graph-diagram__node.is-idle {
+  opacity: 0.72;
+}
+
+.graph-diagram__node:focus-visible .graph-diagram__box {
+  stroke: var(--color-gold-dark);
+  stroke-width: 3;
+}
+
+.graph-diagram__node.is-shown .graph-diagram__box {
+  stroke-width: 3;
+}
+
+/* Tooltip — same absolute-position + rise-in pattern as ScatterPlot's */
+
+.graph-diagram__tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  background: var(--color-maroon-900);
+  color: var(--color-text-on-maroon);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 260px;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: rise-in 120ms ease-out;
+}
+
+.graph-diagram__tooltip-title {
+  font-weight: 700;
+}
+
+.graph-diagram__tooltip-kind {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-gold-soft);
+}
+
+.graph-diagram__tooltip-summary {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.graph-diagram__tooltip-duration {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
